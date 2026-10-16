@@ -2,11 +2,11 @@ package io.sniperjohnny.github.mirahud.client.widgets;
 
 import io.sniperjohnny.github.mirahud.MiraHUD;
 import io.sniperjohnny.github.mirahud.client.hud_for_client.NeonScreen;
+import io.sniperjohnny.github.mirahud.client.util.GuiTextures;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -69,15 +69,11 @@ public class CustomWidget extends AbstractWidget {
                 Identifier iconTexture = Identifier.fromNamespaceAndPath(MiraHUD.MOD_ID, this.iconFilepath);
 
                 int padding = 4;
-                graphics.blit(
-                        RenderPipelines.GUI_TEXTURED,
+                GuiTextures.blit(
+                        graphics,
                         iconTexture,
                         this.getX() + padding,
                         this.getY() + padding,
-                        0,
-                        0,
-                        this.width - (padding * 2),
-                        this.height - (padding * 2),
                         this.width - (padding * 2),
                         this.height - (padding * 2)
                 );

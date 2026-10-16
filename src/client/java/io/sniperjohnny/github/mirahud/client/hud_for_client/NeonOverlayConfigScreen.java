@@ -10,6 +10,7 @@ import io.sniperjohnny.github.mirahud.client.overlay.config.OverlayConfigManager
 import io.sniperjohnny.github.mirahud.client.overlay.config.OverlayPreset;
 import io.sniperjohnny.github.mirahud.client.overlay.config.OverlayPresetManager;
 import io.sniperjohnny.github.mirahud.client.translationskeys.TranslationsKeys;
+import io.sniperjohnny.github.mirahud.client.util.GuiTextures;
 import io.sniperjohnny.github.mirahud.client.util.McScreens;
 import io.sniperjohnny.github.mirahud.client.widgets.FilteredEditBox;
 import net.minecraft.client.Minecraft;
@@ -21,7 +22,6 @@ import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -531,7 +531,7 @@ public class NeonOverlayConfigScreen extends NeonScreen {
         graphics.outline(ax - 2, ay - 2, cfg.width + 4, cfg.height + 4, NeonScreen.GLOW_HOVER);
         graphics.outline(ax - 1, ay - 1, cfg.width + 2, cfg.height + 2, NeonScreen.FOLIAGE);
         if (textureManager != null && textureManager.hasTexture())
-            graphics.blit(RenderPipelines.GUI_TEXTURED, textureManager.getTextureId(), ax, ay, 0, 0, cfg.width, cfg.height, cfg.width, cfg.height, cfg.getColor());
+            GuiTextures.blit(graphics, textureManager.getTextureId(), ax, ay, cfg.width, cfg.height, cfg.getColor());
         int cx = ax + cfg.width / 2, cy = ay + cfg.height / 2;
         graphics.outline(cx - 1, cy - 6, 2, 12, 0xFFFFFFFF);
         graphics.outline(cx - 6, cy - 1, 12, 2, 0xFFFFFFFF);
@@ -560,7 +560,7 @@ public class NeonOverlayConfigScreen extends NeonScreen {
         }
         graphics.text(font, PREVIEW_LABEL, cachedPreviewX, cachedPreviewY - 38, 0xFFFFFFFF, true);
         if (textureManager != null && textureManager.hasTexture()) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, textureManager.getTextureId(), cachedPreviewX, cachedPreviewY, 0, 0, cachedPreviewWidth, cachedPreviewHeight, cachedPreviewWidth, cachedPreviewHeight, cfg.getColor());
+            GuiTextures.blit(graphics, textureManager.getTextureId(), cachedPreviewX, cachedPreviewY, cachedPreviewWidth, cachedPreviewHeight, cfg.getColor());
         }
     }
 

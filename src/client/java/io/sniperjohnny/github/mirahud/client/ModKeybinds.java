@@ -18,6 +18,23 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public final class ModKeybinds {
+    /**
+     * 26.3 renamed {@code InputConstants.Type.KEYSYM} to {@code KEYBOARD}; the constant
+     * means the same thing, so bind whichever name the running game has.
+     */
+    private static final InputConstants.Type KEYBOARD_TYPE = resolveKeyboardType();
+
+    private static InputConstants.Type resolveKeyboardType() {
+        for (String name : new String[]{"KEYSYM", "KEYBOARD"}) {
+            try {
+                return InputConstants.Type.valueOf(name);
+            } catch (IllegalArgumentException ignored) {
+                // not this version's name
+            }
+        }
+        throw new IllegalStateException("InputConstants.Type has no keyboard constant");
+    }
+
     private static KeyMapping pauseVideo;
     private static KeyMapping openOverlayConfigKey;
     private static KeyMapping toggleOverlayKey;
@@ -40,7 +57,7 @@ public final class ModKeybinds {
         pauseVideo = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         TranslationsKeys.KEY_PAUSE_VIDEO,
-                        InputConstants.Type.KEYSYM,
+                        KEYBOARD_TYPE,
                         InputConstants.KEY_P,
                         CATEGORY
                 )
@@ -48,7 +65,7 @@ public final class ModKeybinds {
         toggleInventoryConfigOverlayKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         TranslationsKeys.KEY_OPEN_INVENTORY_CONFIG,
-                        InputConstants.Type.KEYSYM,
+                        KEYBOARD_TYPE,
                         InputConstants.KEY_I,
                         CATEGORY
                 )
@@ -56,7 +73,7 @@ public final class ModKeybinds {
         openOverlayConfigKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         TranslationsKeys.KEY_OPEN_OVERLAY_CONFIG,
-                        InputConstants.Type.KEYSYM,
+                        KEYBOARD_TYPE,
                         InputConstants.KEY_O,
                         CATEGORY
                 )
@@ -65,7 +82,7 @@ public final class ModKeybinds {
         toggleOverlayKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         TranslationsKeys.KEY_TOGGLE_OVERLAY,
-                        InputConstants.Type.KEYSYM,
+                        KEYBOARD_TYPE,
                         InputConstants.KEY_K,
                         CATEGORY
                 )
@@ -74,7 +91,7 @@ public final class ModKeybinds {
         skipForwardKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         TranslationsKeys.KEY_SKIP_FORWARD,
-                        InputConstants.Type.KEYSYM,
+                        KEYBOARD_TYPE,
                         InputConstants.KEY_RIGHT,
                         CATEGORY
                 )
@@ -83,7 +100,7 @@ public final class ModKeybinds {
         skipBackwardKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         TranslationsKeys.KEY_SKIP_BACKWARD,
-                        InputConstants.Type.KEYSYM,
+                        KEYBOARD_TYPE,
                         InputConstants.KEY_LEFT,
                         CATEGORY
                 )
@@ -92,7 +109,7 @@ public final class ModKeybinds {
         restartVideoKey = KeyMappingHelper.registerKeyMapping(
                 new KeyMapping(
                         TranslationsKeys.KEY_RESTART_VIDEO,
-                        InputConstants.Type.KEYSYM,
+                        KEYBOARD_TYPE,
                         InputConstants.KEY_R,
                         CATEGORY
                 )

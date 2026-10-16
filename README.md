@@ -104,7 +104,7 @@ Key | What It Does |
 
 ## What You'll Need
 
-- Minecraft 26.1 – 26.2
+- Minecraft 26.1 – 26.3
 
 - Fabric Loader 0.19.5 or newer
 
@@ -118,7 +118,7 @@ MiraHUD is completely client-side. Install it on your machine. It works on any s
 
 ## Installation
 
-1. Install Fabric Loader for Minecraft 26.1 or 26.2. Drop the Fabric API jar into your mods folder.
+1. Install Fabric Loader for Minecraft 26.1, 26.2 or 26.3. Drop the Fabric API jar into your mods folder.
 
 2. Drop the jar into your mods folder.
 

@@ -6,9 +6,9 @@ import io.sniperjohnny.github.mirahud.client.overlay.VideoTextureManager;
 import io.sniperjohnny.github.mirahud.client.overlay.config.OverlayConfig;
 import io.sniperjohnny.github.mirahud.client.overlay.config.RootConfig;
 import io.sniperjohnny.github.mirahud.client.overlay.config.OverlayConfigManager;
+import io.sniperjohnny.github.mirahud.client.util.GuiTextures;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import java.util.Iterator;
 import java.util.Map;
@@ -61,12 +61,10 @@ public class HudRenderingEntrypoint {
             int x = calculateX(cfg, screenWidth);
             int y = calculateY(cfg, screenHeight);
 
-            graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+            GuiTextures.blit(
+                    graphics,
                     provider.getTextureId(),
                     x, y,
-                    0, 0,
-                    cfg.width, cfg.height,
                     cfg.width, cfg.height,
                     cfg.getColor()
             );

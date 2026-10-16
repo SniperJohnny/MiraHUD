@@ -33,10 +33,16 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// Native file dialog support through LWJGL tinyfd
-	runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-windows"
-	runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-linux"
-	runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.3.3:natives-macos"
+	// Native file dialog support through LWJGL tinyfd.
+	// Minecraft dropped lwjgl-tinyfd from its libraries in 26.3, so the classes and the
+	// natives ship inside this jar as nested jars. On 26.1/26.2 the game provides them and
+	// its copies win the classpath, so the bundled ones are simply unused there.
+	include implementation("org.lwjgl:lwjgl-tinyfd:3.4.3")
+	include implementation("org.lwjgl:lwjgl-tinyfd:3.4.3:natives-windows")
+	include implementation("org.lwjgl:lwjgl-tinyfd:3.4.3:natives-windows-arm64")
+	include implementation("org.lwjgl:lwjgl-tinyfd:3.4.3:natives-linux")
+	include implementation("org.lwjgl:lwjgl-tinyfd:3.4.3:natives-macos")
+	include implementation("org.lwjgl:lwjgl-tinyfd:3.4.3:natives-macos-arm64")
 }
 
 processResources {
